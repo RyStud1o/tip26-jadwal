@@ -3,23 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Dalam Pemeliharaan - TIP ULM 26'</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
+    <title>TRIVORA — Sedang Dalam Pemeliharaan</title>
+    <link rel="icon" type="image/png" href="TRIVORA-LOGO.png">
+    <meta name="theme-color" content="#09090b">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* ==========================================
-           DESAIN KHAS TIP ULM (DIAMBIL DARI STYLE.CSS)
-           ========================================== */
         :root {
-            --ulm-green: #0a5f38;
-            --ulm-green-light: #128c55;
-            --ulm-yellow: #fecb00;
-            --bg-main: #f4f7f6;
+            --bg-main: #f4f4f5;
             --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --shadow-md: 0 10px 20px rgba(0,0,0,0.08);
-            --radius-lg: 20px;
+            --bg-subtle: #fafafa;
+            --text-main: #09090b;
+            --text-secondary: #3f3f46;
+            --text-muted: #71717a;
+            --border-color: #e4e4e7;
+            --border-strong: #d4d4d8;
+            --accent: #09090b;
+            --accent-hover: #27272a;
+            --accent-text: #ffffff;
+            --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.06);
+            --radius-lg: 24px;
+            --radius-sm: 12px;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #09090b;
+            --bg-card: #111114;
+            --bg-subtle: #18181b;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
+            --accent: #fafafa;
+            --accent-hover: #e4e4e7;
+            --accent-text: #09090b;
+            --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.55);
         }
 
         * {
@@ -27,121 +45,238 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            /* Mencegah teks diblok/diseleksi */
-            user-select: none; 
-            -webkit-user-select: none;
-            -moz-user-select: none;
         }
 
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            overflow: hidden; /* Mencegah scroll */
+            justify-content: center;
+            padding: 24px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Latar belakang dengan efek jaring transparan */
-        body::before {
-            content: '';
+        .theme-toggle {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(var(--ulm-green) 1px, transparent 1px);
-            background-size: 30px 30px;
-            opacity: 0.05;
-            z-index: -1;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--text-main);
+            transform: translateY(-1px);
         }
 
         .maintenance-card {
+            width: 100%;
+            max-width: 520px;
             background: var(--bg-card);
-            width: 90%;
-            max-width: 500px;
-            padding: 50px 40px;
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
+            padding: 40px 34px;
             text-align: center;
-            border-top: 6px solid var(--ulm-yellow);
-            border-bottom: 6px solid var(--ulm-green);
-            animation: slideUp 0.6s ease-out;
+            box-shadow: var(--shadow-md);
+            animation: fadeUp 0.45s ease;
         }
 
-        .pulse-logo {
-            width: 100px;
-            height: auto;
-            margin-bottom: 25px;
-            animation: pulse 2s infinite alternate;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            color: var(--ulm-green);
-            font-weight: 800;
-            margin-bottom: 15px;
-            line-height: 1.3;
-        }
-
-        p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .badge-status {
-            display: inline-block;
-            background: #fffbeb;
-            color: #b45309;
-            border: 1px solid #fde68a;
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-        }
-
-        /* Animasi */
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.9; filter: drop-shadow(0 0 0 rgba(10, 95, 56, 0)); }
-            100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 10px 15px rgba(10, 95, 56, 0.2)); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Footer Kustom */
-        .footer {
-            position: fixed;
-            bottom: 20px;
-            font-size: 0.85rem;
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-strong);
+            margin-bottom: 18px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text-main);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        h1 {
+            font-size: clamp(1.6rem, 4vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .desc {
             color: var(--text-muted);
-            font-weight: 600;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin-bottom: 26px;
+        }
+
+        .progress-wrap {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            height: 6px;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 26px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 45%;
+            background: var(--accent);
+            border-radius: 999px;
+            animation: slide 1.8s infinite ease-in-out;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+
+        .contact-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .contact-box p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .btn-ig {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--accent);
+            color: var(--accent-text);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ig:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 480px) {
+            .maintenance-card {
+                padding: 32px 22px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="maintenance-card">
-        <!-- Pastikan nama file gambar logo ULM sesuai dengan yang ada di foldermu -->
-        <img src="ulm.webp" alt="Logo ULM" class="pulse-logo">
-        
-        <h1>Sistem Sedang Dalam Pemeliharaan</h1>
-        <p>Mohon maaf atas ketidaknyamanannya. Portal Jadwal TIP ULM 26' saat ini sedang dalam proses pembaruan dan optimasi server. Developer kami sedang berupaya agar sistem segera kembali normal secepatnya.</p>
-        
-        <div class="badge-status">
-            ⏳ Segera Kembali
-        </div>
-    </div>
+    <button id="themeToggle" class="theme-toggle" title="Ganti Tema" aria-label="Ganti tema terang atau gelap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+    </button>
 
-    <div class="footer">
-        &copy; 2026 - Developer System Maintenance (@vryy7_)
-    </div>
+    <main class="maintenance-card">
+        <img src="TRIVORA-LOGO.png" alt="Logo TRIVORA" class="brand-logo" onerror="this.style.display='none'">
+        <div>
+            <span class="pill-badge">
+                <span class="status-dot"></span>
+                <span>Maintenance</span>
+            </span>
+        </div>
+        <h1>Kami Sedang<br>Melakukan Pembaruan.</h1>
+        <p class="desc">
+            Portal resmi TRIVORA saat ini sedang dalam tahap <strong>maintenance &amp; perbaikan</strong> untuk menghadirkan pengalaman yang lebih cepat, stabil, dan lebih baik. Silakan kembali beberapa saat lagi.
+        </p>
+
+        <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-bar"></div>
+        </div>
+
+        <div class="contact-box">
+            <p>Jika ada pertanyaan atau informasi mendesak, silakan hubungi:</p>
+            <a href="https://instagram.com/vryy7_" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+                <span>Hubungi Instagram @vryy7_</span>
+            </a>
+        </div>
+
+        <div class="footer-note">
+            TRIVORA &bull; TIP ULM Angkatan 2026
+        </div>
+    </main>
 
     <script>
+        const savedTheme = localStorage.getItem('trivora_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('trivora_theme', next);
+        });
+
         /* ==========================================
            SISTEM ANTI-INSPECT CODE & KEAMANAN DASAR
            ========================================== */
@@ -189,7 +324,7 @@
                 return false;
             }
         };
-
+        
     </script>
 </body>
 </html>
